@@ -161,11 +161,18 @@ See Fig. 3 in The Leaf Function of Penrose P2 Graphs
 @[expose] public def RequestedTiling (T : PlaneTiling) : Prop :=
   T.regularGrid 4 ∨ T.regularGrid 3 ∨ T.regularGrid 6 ∨ IsPenroseP2 T
 
+/-- The uniform measure on `Fin k` (from `Measure.uniformOfFinset`) is a probability measure. -/
+public instance isProbabilityMeasure_uniformOfFinset_fin (k : ℕ) [NeZero k] :
+    IsProbabilityMeasure (Measure.uniformOfFinset (Finset.univ : Finset (Fin k))) where
+  measure_univ := by
+    rw [Measure.uniformOfFinset_apply]
+    simp [Finset.card_univ, NeZero.ne k]
+
 /-- A fixed tile in the full infinite coloring. Summing indicators of reachability
 gives infinite size to an infinite monochromatic cluster. -/
 @[expose] public noncomputable def rootMean (T : PlaneTiling) (k : ℕ) [NeZero k] (v : T.Cell) : ℝ≥0∞ :=
   let law : Measure (T.Cell → Fin k) :=
-    Measure.infinitePi fun _ : T.Cell => (PMF.uniformOfFintype (Fin k)).toMeasure
+    Measure.infinitePi fun _ : T.Cell => Measure.uniformOfFinset (Finset.univ : Finset (Fin k))
   ∫⁻ c, (∑' w : T.Cell, if (monoGraph T.dual c).Reachable v w then (1 : ℝ≥0∞) else 0) ∂law
 
 @[expose] public noncomputable def rootWindowSum (T : PlaneTiling) (k : ℕ) (v : T.Cell) (r : ℕ) : ℝ≥0∞ :=
@@ -6483,7 +6490,7 @@ public theorem containing_count {V : Type} [Fintype V] (G : SimpleGraph V)
       exact ((monoGraph G c).mem_edgeSet.mp ((mem_coloredEdges G c _).mp (hc hm))).2
     · intro hc e he
       induction e using Sym2.ind with
-      | h v w =>
+      | mk v w =>
         have adj := G.mem_edgeSet.mp (hB he)
         apply (mem_coloredEdges G c _).mpr
         exact (monoGraph G c).mem_edgeSet.mpr
@@ -6623,7 +6630,7 @@ open scoped BigOperators Classical ENNReal
 
 /-- Independent uniform colors on the vertices of any graph. -/
 @[expose] public noncomputable def colorLaw (V : Type) (k : ℕ) [NeZero k] : Measure (V → Fin k) :=
-  Measure.infinitePi fun _ : V => (PMF.uniformOfFintype (Fin k)).toMeasure
+  Measure.infinitePi fun _ : V => Measure.uniformOfFinset (Finset.univ : Finset (Fin k))
 
 /-- Probability that a nonempty set shares a color which a disjoint set avoids. -/
 public theorem measure_common_color_avoided {V : Type} (k : ℕ) [NeZero k] (s t : Finset V)
@@ -6660,9 +6667,9 @@ public theorem measure_common_color_avoided {V : Type} (k : ℕ) [NeZero k] (s t
     MeasurableSet.pi (s ∪ t).countable_toSet (fun v _ => measurableAt a v)
   rw [partition, measure_iUnion disjointClasses measurableClass, tsum_fintype]
   let p : ℝ≥0∞ := (k : ℝ≥0∞)⁻¹
-  have singletonMass (a : Fin k) : (PMF.uniformOfFintype (Fin k)).toMeasure {a} = p := by
-    simp only [PMF.toMeasure_apply_singleton, measurableSet_singleton, PMF.uniformOfFintype_apply,
-      Fintype.card_fin, p]
+  have singletonMass (a : Fin k) :
+      Measure.uniformOfFinset (Finset.univ : Finset (Fin k)) {a} = p := by
+    simp [Measure.uniformOfFinset_apply_singleton, p]
   have classMass (a : Fin k) : colorLaw V k (colorClass a) = p ^ s.card * (1-p) ^ t.card := by
     unfold colorLaw colorClass
     rw [Measure.infinitePi_pi _ (fun v _ => measurableAt a v), prod_union hd]
@@ -7163,7 +7170,8 @@ public theorem windowClusterSize_measurable (T : PlaneTiling) {k : ℕ} (v : T.C
 
 public theorem window_integral (T : PlaneTiling) (k : ℕ) [NeZero k] (v : T.Cell) (r : ℕ) :
     (∫⁻ c, windowClusterSize T v r ((T.window r).restrict c)
-      ∂Measure.infinitePi (fun _ : T.Cell => (PMF.uniformOfFintype (Fin k)).toMeasure)) =
+      ∂Measure.infinitePi (fun _ : T.Cell =>
+        Measure.uniformOfFinset (Finset.univ : Finset (Fin k)))) =
     rootWindowSum T k v r := by
   rw [lintegral_restrict_infinitePi _ (windowClusterSize_measurable T v r), lintegral_fintype]
   unfold rootWindowSum
@@ -7182,7 +7190,7 @@ public theorem window_integral (T : PlaneTiling) (k : ℕ) [NeZero k] (v : T.Cel
     · rw [windowClusterSize, dif_pos hv]
       simp [cellsInCluster]
     · rw [Measure.pi_singleton]
-      simp only [PMF.toMeasure_apply_singleton, measurableSet_singleton, PMF.uniformOfFintype_apply,
+      simp only [Measure.uniformOfFinset_apply_singleton, Finset.mem_univ, ite_true,
         Fintype.card_fin, prod_const, card_univ, ← Nat.cast_pow, ENNReal.ofReal_natCast]
       rw [← ENNReal.inv_pow, Nat.cast_pow]
   · rw [dif_neg hv]

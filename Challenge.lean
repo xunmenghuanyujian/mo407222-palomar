@@ -163,7 +163,7 @@ See Fig. 3 in The Leaf Function of Penrose P2 Graphs
 gives infinite size to an infinite monochromatic cluster. -/
 @[expose] public noncomputable def rootMean (T : PlaneTiling) (k : ℕ) [NeZero k] (v : T.Cell) : ℝ≥0∞ :=
   let law : Measure (T.Cell → Fin k) :=
-    Measure.infinitePi fun _ : T.Cell => (PMF.uniformOfFintype (Fin k)).toMeasure
+    Measure.infinitePi fun _ : T.Cell => Measure.uniformOfFinset (Finset.univ : Finset (Fin k))
   ∫⁻ c, (∑' w : T.Cell, if (monoGraph T.dual c).Reachable v w then (1 : ℝ≥0∞) else 0) ∂law
 
 @[expose] public noncomputable def rootWindowSum (T : PlaneTiling) (k : ℕ) (v : T.Cell) (r : ℕ) : ℝ≥0∞ :=
