@@ -23,7 +23,7 @@ sources:
     id: "https://mathoverflow.net/questions/407222"
     type: "web post"
     location: "question statement"
-    relationship: "original-proof"
+    relationship: "independently-proves"
     note: >-
       The formalization answers the question as stated: the four named tiling
       families, the exact finite sums, the spatial limiting means, and the
