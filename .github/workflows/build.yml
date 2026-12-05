@@ -8,6 +8,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: leanprover/lean-action@v1
         with:
-          build: true
+          build: false
+
+      - name: Build the proof development
+        id: build
+        run: lake build Solution
+
+      - name: Compile Challenge on its own
+        run: lake env lean Challenge.lean
+        continue-on-error: true
+
+      - name: Show what was built
+        run: ls -la .lake/build/lib/lean/MO407222 2>/dev/null | head

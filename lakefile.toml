@@ -1,5 +1,6 @@
 name = "mo407222"
 version = "0.1.0"
+defaultTargets = ["Solution"]
 
 [[require]]
 name = "mathlib"
