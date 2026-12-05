@@ -1,0 +1,8 @@
+name = "mo407222"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fe741ba08b74d670b850d2f3daf4771de7ca60ab"

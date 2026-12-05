@@ -1,0 +1,97 @@
+# formalization.yaml (v0.4) for the MO 407222 formalization.
+version: "v0.4"
+
+project:
+  name: "Mean monochromatic cluster size in plane tilings (MO 407222)"
+  description: >-
+    Formal solution of MathOverflow question 407222. Colours are drawn
+    independently and uniformly, and one samples either a cluster uniformly or a
+    cell uniformly. The development proves the exact finite inclusion-exclusion
+    identity for every finite patch, the infinite fixed-tile mean, and
+    convergence of the spatial limiting mean to an explicit edge-sum value for
+    the square, triangular, hexagonal and Penrose kite-and-dart families. It
+    also proves that the limiting mean is not determined by the limiting corner
+    valence, for either sampling convention, so the corner-universality question
+    posed in the question has a negative answer.
+  authors: ["xunmenghuanyujian"]
+  responsible_maintainers: ["xunmenghuanyujian"]
+  license: "MIT"
+
+sources:
+  - title: "Mean monochromatic cluster size in plane tilings"
+    authors: ["Wolfgang (MathOverflow user)"]
+    id: "https://mathoverflow.net/questions/407222"
+    type: "web post"
+    location: "question statement"
+    relationship: "original-proof"
+    note: >-
+      The formalization answers the question as stated: the four named tiling
+      families, the exact finite sums, the spatial limiting means, and the
+      negative answer to the corner-valence question.
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05B45", "60K35", "52C20"]
+
+status:
+  scope: >-
+    All four named families (square, triangular, hexagonal, Penrose
+    kite-and-dart) and both sampling conventions (uniform cluster, uniform
+    cell). The general corner-universality question is answered negatively by
+    explicit counterexample families rather than by a classification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "OMA.S_mo_407222.main"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-sol", "claude-opus-4-7", "DeepSeek-V4.1-Flash"]
+      framework: "WorkBuddy"
+      tool_setup: "Lean 4.33.1 with Mathlib, driven by an agent with filesystem and shell access"
+  notes: >-
+    The proof development was produced by a language-model agent working in a
+    Lean project, with the statement fixed in advance from the MathOverflow
+    question. All declarations are checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    The statement uses square windows for the spatial limits and extended
+    nonnegative limits (ENNReal) for the limiting means, as described in the
+    Challenge module documentation. The Penrose family is handled through the
+    marked kite-and-dart P2 substitution.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    The statement was fixed before the proof was written; the proof development
+    was checked by the Lean kernel and by the Comparator configuration in
+    comparator.json.
+
+alignment:
+  namespace: "OMA.S_mo_407222"
+  statements:
+    - source: "MO 407222, exact finite sums clause"
+      lean: "OMA.S_mo_407222.main (first conjunct)"
+      module: "Challenge"
+      status: "proved"
+    - source: "MO 407222, infinite fixed-tile mean clause"
+      lean: "OMA.S_mo_407222.main (second conjunct)"
+      module: "Challenge"
+      status: "proved"
+    - source: "MO 407222, spatial limiting mean clause"
+      lean: "OMA.S_mo_407222.main (third conjunct)"
+      module: "Challenge"
+      status: "proved"
+    - source: "MO 407222, corner-valence question"
+      lean: "OMA.S_mo_407222.main (fourth conjunct)"
+      module: "Challenge"
+      status: "proved"
+      note: "Negated: the limiting mean is not determined by the limiting corner valence."
