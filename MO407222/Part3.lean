@@ -5208,6 +5208,7 @@ public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
   | true, 4065 => ⟨true, ⟨-1, -1, 4, -4⟩, ⟨8, -13, 8, 0⟩⟩
   | k, w => (TileCode.unit k).follow (decodeWord w)
 
+set_option maxRecDepth 100000 in
 public theorem followTab_eq (kite : Bool) (w : ℕ) :
     followTab kite w = (TileCode.unit kite).follow (decodeWord w) := by
   cases kite <;> unfold followTab <;> split <;> first | rfl | decide
@@ -5216,28 +5217,14 @@ public theorem followTab_eq (kite : Bool) (w : ℕ) :
   let cert := certificate kite shape r
   (rotatedStar shape r).all fun k =>
     cert.words.any fun w =>
-      let Q := (TileCode.unit kite).follow (decodeWord w)
-      decide (Q.kite = k.kite ∧ Q.corners k.vertex = cert.center ∧
-        Q.scale = shrink 6 * turn k.turn.val)
-
-/-- The same certificate check, reading the subdivision results from the table. -/
-@[expose] public def checksTab (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
-  let cert := certificate kite shape r
-  (rotatedStar shape r).all fun k =>
-    cert.words.any fun w =>
       let Q := followTab kite w
       decide (Q.kite = k.kite ∧ Q.corners k.vertex = cert.center ∧
         Q.scale = shrink 6 * turn k.turn.val)
-
-public theorem checks_eq (kite : Bool) (shape : Fin 7) (r : Fin 10) :
-    checks kite shape r = checksTab kite shape r := by
-  simp only [checks, checksTab, followTab_eq]
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 200000000 in
 public theorem certificates_valid (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     checks kite shape r = true := by
-  rw [checks_eq]
   cases kite <;> fin_cases shape <;> fin_cases r <;> decide
 
 
@@ -5255,7 +5242,9 @@ public theorem star_has_coded_paths (kite : Bool) (shape : Fin 7) (r : Fin 10) :
   have h := certificates_valid kite shape r
   unfold checks at h
   obtain ⟨w, _, hw⟩ := List.any_eq_true.mp (List.all_eq_true.mp h k hk)
-  exact ⟨decodeWord w, decodeWord_length w, of_decide_eq_true hw⟩
+  refine ⟨decodeWord w, decodeWord_length w, ?_⟩
+  simp only [← followTab_eq]
+  exact of_decide_eq_true hw
 
 #print axioms star_has_coded_paths
 
