@@ -4503,8 +4503,15 @@ namespace TileCode
 
 /-- A child of a unit tile, still expressed in the parent's coordinates. -/
 @[expose] public def unitChild (kite kind side : Bool) : TileCode :=
-  let V := childQuad kite (vertex kite) kind side
-  ⟨kind, V 0, (if kind then phiInv else 1) * (V 2 - V 0)⟩
+  match kite, kind, side with
+  | false, false, false => ⟨false, ⟨1, 0, 1, 0⟩, ⟨-1, 1, -1, 0⟩⟩
+  | false, false, true  => ⟨false, ⟨1, 0, 0, -1⟩, ⟨0, -1, 1, 0⟩⟩
+  | false, true,  false => ⟨true, ⟨0, 0, 0, 0⟩, ⟨0, 0, 1, -1⟩⟩
+  | false, true,  true  => ⟨true, ⟨0, 0, 0, 0⟩, ⟨0, 0, 1, -1⟩⟩
+  | true,  false, false => ⟨false, ⟨0, 0, 0, 0⟩, ⟨1, -1, 1, 0⟩⟩
+  | true,  false, true  => ⟨false, ⟨0, 0, 0, 0⟩, ⟨0, 1, -1, 0⟩⟩
+  | true,  true,  false => ⟨true, ⟨1, 0, 1, 0⟩, ⟨0, -1, 1, -1⟩⟩
+  | true,  true,  true  => ⟨true, ⟨1, 0, 0, -1⟩, ⟨-1, 1, 0, 0⟩⟩
 
 public theorem unitChild_corners : ∀ (kite kind side : Bool),
     let V := childQuad kite (vertex kite) kind side
@@ -4949,16 +4956,8 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 200000000 in
 public theorem certificates_valid (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     checks kite shape r = true := by
-  cases kite <;> fin_cases shape <;> fin_cases r <;> native_decide
+  cases kite <;> fin_cases shape <;> fin_cases r <;> decide
 
-#eval (let T := TileCode.unitChild false false false; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
-#eval (let T := TileCode.unitChild false false true; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
-#eval (let T := TileCode.unitChild false true false; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
-#eval (let T := TileCode.unitChild false true true; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
-#eval (let T := TileCode.unitChild true false false; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
-#eval (let T := TileCode.unitChild true false true; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
-#eval (let T := TileCode.unitChild true true false; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
-#eval (let T := TileCode.unitChild true true true; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
 
 /-- All corners of each rotated candidate star have witnesses at a common
 point, after six subdivisions of either kind of starting tile. -/
