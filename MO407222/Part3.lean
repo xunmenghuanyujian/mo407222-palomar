@@ -4949,7 +4949,16 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 200000000 in
 public theorem certificates_valid (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     checks kite shape r = true := by
-  cases kite <;> fin_cases shape <;> fin_cases r <;> decide
+  cases kite <;> fin_cases shape <;> fin_cases r <;> native_decide
+
+#eval (let T := TileCode.unitChild false false false; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
+#eval (let T := TileCode.unitChild false false true; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
+#eval (let T := TileCode.unitChild false true false; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
+#eval (let T := TileCode.unitChild false true true; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
+#eval (let T := TileCode.unitChild true false false; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
+#eval (let T := TileCode.unitChild true false true; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
+#eval (let T := TileCode.unitChild true true false; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
+#eval (let T := TileCode.unitChild true true true; (T.kite, T.center.c0, T.center.c1, T.center.c2, T.center.c3, T.scale.c0, T.scale.c1, T.scale.c2, T.scale.c3))
 
 /-- All corners of each rotated candidate star have witnesses at a common
 point, after six subdivisions of either kind of starting tile. -/
