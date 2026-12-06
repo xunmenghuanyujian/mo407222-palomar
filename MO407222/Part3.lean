@@ -4942,7 +4942,275 @@ public theorem norm_eval_le_coefficientSize (p : PenroseCoord) :
 
 public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     coefficientSize (certificate kite shape r).center ≤ 41 := by
-  cases kite <;> fin_cases shape <;> fin_cases r <;> native_decide
+  cases kite <;> fin_cases shape <;> fin_cases r <;> decide
+
+@[expose] public def followTab (kite : Bool) (w : ℕ) : TileCode :=
+  match kite, w with
+  | false, 0 => ⟨true, ⟨2, -3, 3, -1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 1 => ⟨true, ⟨0, 5, -7, 4⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 4 => ⟨true, ⟨-3, 0, 6, -6⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 5 => ⟨true, ⟨2, -3, 3, -1⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 16 => ⟨true, ⟨2, -3, 3, -1⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 17 => ⟨true, ⟨7, -6, 0, 4⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 20 => ⟨true, ⟨-3, 7, -5, 1⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 21 => ⟨true, ⟨2, -3, 3, -1⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 23 => ⟨false, ⟨0, 2, -2, 1⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 80 => ⟨true, ⟨-2, 2, 1, -2⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 81 => ⟨true, ⟨3, -8, 9, -4⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 84 => ⟨true, ⟨0, 5, -7, 4⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 85 => ⟨true, ⟨-2, 2, 1, -2⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 86 => ⟨false, ⟨0, 2, -2, 1⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 87 => ⟨false, ⟨0, 2, -2, 1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 92 => ⟨true, ⟨0, 0, 1, -1⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 97 => ⟨true, ⟨1, 2, -4, 3⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 192 => ⟨true, ⟨-2, 4, -2, 0⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 193 => ⟨true, ⟨0, -4, 8, -5⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 194 => ⟨false, ⟨0, -1, 3, -2⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 195 => ⟨false, ⟨0, -1, 3, -2⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 196 => ⟨true, ⟨3, 1, -5, 5⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 197 => ⟨true, ⟨-2, 4, -2, 0⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 198 => ⟨false, ⟨1, 1, -2, 2⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 202 => ⟨false, ⟨-3, 4, 0, -2⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 206 => ⟨false, ⟨3, -4, 3, 0⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 224 => ⟨true, ⟨3, -1, -2, 3⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 225 => ⟨true, ⟨-3, 7, -5, 1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 226 => ⟨false, ⟨0, 2, -2, 1⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 227 => ⟨false, ⟨0, 2, -2, 1⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 236 => ⟨true, ⟨2, -1, 0, 1⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 238 => ⟨false, ⟨2, 2, -5, 4⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 240 => ⟨true, ⟨-4, 6, -2, -1⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 241 => ⟨true, ⟨1, -4, 6, -3⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 250 => ⟨false, ⟨1, 1, -2, 2⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 255 => ⟨false, ⟨1, 1, -2, 2⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 257 => ⟨true, ⟨5, -5, 1, 2⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 327 => ⟨false, ⟨1, 3, -5, 3⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 336 => ⟨true, ⟨-1, 3, -2, 0⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 337 => ⟨true, ⟨-3, 0, 6, -6⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 338 => ⟨false, ⟨-1, 0, 3, -3⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 339 => ⟨false, ⟨-1, 0, 3, -3⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 340 => ⟨true, ⟨5, -5, 1, 2⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 341 => ⟨true, ⟨-1, 3, -2, 0⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 344 => ⟨true, ⟨0, 0, 1, -1⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 346 => ⟨false, ⟨-3, 5, -2, -1⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 348 => ⟨true, ⟨0, 0, 1, -1⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 350 => ⟨false, ⟨2, -5, 6, -3⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 368 => ⟨true, ⟨4, -5, 3, 0⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 369 => ⟨true, ⟨-1, 5, -5, 2⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 391 => ⟨false, ⟨-1, 1, 1, -2⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 528 => ⟨true, ⟨2, -3, 2, 0⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 529 => ⟨true, ⟨4, 0, -6, 6⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 532 => ⟨true, ⟨-4, 5, -1, -2⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 533 => ⟨true, ⟨2, -3, 2, 0⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 534 => ⟨false, ⟨-1, 2, -1, 0⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 540 => ⟨true, ⟨1, 0, -1, 1⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 783 => ⟨false, ⟨-1, 5, -6, 3⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 896 => ⟨true, ⟨1, 0, -1, 1⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 897 => ⟨true, ⟨-5, 8, -4, -1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 900 => ⟨true, ⟨3, -8, 9, -4⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 901 => ⟨true, ⟨1, 0, -1, 1⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 902 => ⟨false, ⟨1, -3, 4, -2⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 903 => ⟨false, ⟨1, -3, 4, -2⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 904 => ⟨true, ⟨0, 0, 1, -1⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 906 => ⟨false, ⟨0, 3, -4, 2⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 907 => ⟨false, ⟨-2, 0, 4, -4⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 908 => ⟨true, ⟨0, 0, 1, -1⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 911 => ⟨false, ⟨3, -3, 1, 1⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 944 => ⟨true, ⟨1, 2, -4, 3⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 945 => ⟨true, ⟨-4, 5, -1, -2⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 946 => ⟨false, ⟨-1, 2, -1, 0⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 952 => ⟨true, ⟨-2, 2, 1, -2⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 954 => ⟨false, ⟨1, -3, 4, -2⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 955 => ⟨false, ⟨-4, 7, -4, 0⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 1348 => ⟨true, ⟨1, 6, -10, 6⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 1349 => ⟨true, ⟨-1, 3, -2, 0⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 1350 => ⟨false, ⟨1, 3, -5, 3⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 1351 => ⟨false, ⟨1, 3, -5, 3⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 1354 => ⟨false, ⟨-1, 1, 1, -2⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 1356 => ⟨true, ⟨1, 1, -2, 1⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 1362 => ⟨false, ⟨-1, 0, 3, -3⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 1363 => ⟨false, ⟨-1, 0, 3, -3⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 1376 => ⟨true, ⟨-2, 3, 0, -2⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 1377 => ⟨true, ⟨4, -5, 3, 0⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 1378 => ⟨false, ⟨1, 0, 0, 0⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 1384 => ⟨true, ⟨3, -2, 0, 1⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 1386 => ⟨false, ⟨1, 3, -5, 3⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 1387 => ⟨false, ⟨3, -5, 5, -2⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 1392 => ⟨true, ⟨4, -5, 3, 0⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 1393 => ⟨true, ⟨-1, 5, -5, 2⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 1394 => ⟨false, ⟨1, 0, 0, 0⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 1400 => ⟨true, ⟨-1, 3, -2, 0⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 1408 => ⟨true, ⟨2, -4, 4, -2⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 1409 => ⟨true, ⟨4, -1, -4, 4⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 1412 => ⟨true, ⟨-4, 4, 1, -4⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 1413 => ⟨true, ⟨2, -4, 4, -2⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 1414 => ⟨false, ⟨-1, 1, 1, -2⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 1415 => ⟨false, ⟨-1, 1, 1, -2⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 1419 => ⟨false, ⟨-1, 4, -4, 1⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 1456 => ⟨true, ⟨4, -7, 6, -2⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 1457 => ⟨true, ⟨2, 1, -4, 3⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 1472 => ⟨true, ⟨1, 1, -2, 1⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 1473 => ⟨true, ⟨-4, 4, 1, -4⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 1476 => ⟨true, ⟨6, -9, 6, -1⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 1477 => ⟨true, ⟨1, 1, -2, 1⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 1479 => ⟨false, ⟨3, -4, 3, -1⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 2130 => ⟨false, ⟨-2, 3, 0, -1⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 2131 => ⟨false, ⟨-2, 3, 0, -1⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 2138 => ⟨false, ⟨-2, 6, -5, 2⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 2160 => ⟨true, ⟨3, -5, 5, -1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | false, 2161 => ⟨true, ⟨1, 3, -5, 4⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 3602 => ⟨false, ⟨2, -5, 5, -3⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 3603 => ⟨false, ⟨2, -5, 5, -3⟩, ⟨5, -13, 13, -5⟩⟩
+  | false, 3615 => ⟨false, ⟨-2, 3, -1, -2⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 3618 => ⟨false, ⟨0, 0, 0, -1⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 3619 => ⟨false, ⟨0, 0, 0, -1⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 3627 => ⟨false, ⟨3, -3, 0, 1⟩, ⟨-8, 13, -8, 0⟩⟩
+  | false, 3632 => ⟨true, ⟨2, 0, -3, 2⟩, ⟨8, -13, 8, 0⟩⟩
+  | false, 3633 => ⟨true, ⟨-3, 3, 0, -3⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 3635 => ⟨false, ⟨0, 0, 0, -1⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 3644 => ⟨true, ⟨2, -2, 0, 0⟩, ⟨8, -8, 0, 5⟩⟩
+  | false, 3776 => ⟨true, ⟨1, -2, 2, -2⟩, ⟨-8, 8, 0, -5⟩⟩
+  | false, 3777 => ⟨true, ⟨3, 1, -6, 4⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 3778 => ⟨false, ⟨1, 1, -3, 1⟩, ⟨0, -8, 13, -8⟩⟩
+  | false, 3779 => ⟨false, ⟨1, 1, -3, 1⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 3780 => ⟨true, ⟨-5, 6, -1, -4⟩, ⟨-5, 13, -13, 5⟩⟩
+  | false, 3781 => ⟨true, ⟨1, -2, 2, -2⟩, ⟨5, 0, -8, 8⟩⟩
+  | false, 3808 => ⟨true, ⟨-4, 6, -3, -2⟩, ⟨0, 8, -13, 8⟩⟩
+  | false, 3809 => ⟨true, ⟨1, -4, 5, -4⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 0 => ⟨true, ⟨3, -3, 2, 0⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 1 => ⟨true, ⟨-2, 7, -6, 2⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 4 => ⟨true, ⟨1, -6, 10, -6⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 5 => ⟨true, ⟨3, -3, 2, 0⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 16 => ⟨true, ⟨3, -3, 2, 0⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 17 => ⟨true, ⟨5, 0, -6, 6⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 20 => ⟨true, ⟨-3, 5, -1, -2⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 21 => ⟨true, ⟨3, -3, 2, 0⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 23 => ⟨false, ⟨0, 2, -1, 0⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 80 => ⟨true, ⟨0, -1, 4, -3⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 81 => ⟨true, ⟨6, -9, 7, -1⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 84 => ⟨true, ⟨-2, 7, -6, 2⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 85 => ⟨true, ⟨0, -1, 4, -3⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 86 => ⟨false, ⟨0, 2, -1, 0⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 87 => ⟨false, ⟨0, 2, -1, 0⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 92 => ⟨true, ⟨1, -1, 2, -1⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 97 => ⟨true, ⟨0, 4, -4, 2⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 192 => ⟨true, ⟨-1, 2, 1, -2⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 193 => ⟨true, ⟨4, -8, 9, -4⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 194 => ⟨false, ⟨2, -3, 4, -2⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 195 => ⟨false, ⟨2, -3, 4, -2⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 196 => ⟨true, ⟨1, 5, -7, 4⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 197 => ⟨true, ⟨-1, 2, 1, -2⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 202 => ⟨false, ⟨-1, 0, 4, -4⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 224 => ⟨true, ⟨2, 2, -4, 3⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 225 => ⟨true, ⟨-3, 5, -1, -2⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 226 => ⟨false, ⟨0, 2, -1, 0⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 227 => ⟨false, ⟨0, 2, -1, 0⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 236 => ⟨true, ⟨2, 0, -1, 1⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 238 => ⟨false, ⟨0, 5, -6, 3⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 257 => ⟨true, ⟨4, -1, -3, 4⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 327 => ⟨false, ⟨-1, 5, -5, 2⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 336 => ⟨true, ⟨-1, 2, 0, -1⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 337 => ⟨true, ⟨1, -6, 10, -6⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 338 => ⟨false, ⟨1, -3, 5, -3⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 339 => ⟨false, ⟨1, -3, 5, -3⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 340 => ⟨true, ⟨4, -1, -3, 4⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 341 => ⟨true, ⟨-1, 2, 0, -1⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 344 => ⟨true, ⟨1, -1, 2, -1⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 346 => ⟨false, ⟨-2, 2, 2, -3⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 348 => ⟨true, ⟨1, -1, 2, -1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 350 => ⟨false, ⟨4, -6, 5, -1⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 368 => ⟨true, ⟨4, -3, 0, 2⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 369 => ⟨true, ⟨-2, 5, -3, 0⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 391 => ⟨false, ⟨0, -1, 3, -2⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 528 => ⟨true, ⟨3, -2, 1, 1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 529 => ⟨true, ⟨1, 6, -9, 6⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 532 => ⟨true, ⟨-2, 1, 4, -4⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 533 => ⟨true, ⟨3, -2, 1, 1⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 534 => ⟨false, ⟨0, 1, 1, -1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 540 => ⟨true, ⟨1, 1, -1, 1⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 783 => ⟨false, ⟨-2, 6, -4, 1⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 896 => ⟨true, ⟨1, 1, -1, 1⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 897 => ⟨true, ⟨-4, 4, 2, -4⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 900 => ⟨true, ⟨6, -9, 7, -1⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 901 => ⟨true, ⟨1, 1, -1, 1⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 902 => ⟨false, ⟨3, -4, 4, -1⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 903 => ⟨false, ⟨3, -4, 4, -1⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 904 => ⟨true, ⟨1, -1, 2, -1⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 906 => ⟨false, ⟨-1, 4, -3, 1⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 907 => ⟨false, ⟨1, -4, 7, -4⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 908 => ⟨true, ⟨1, -1, 2, -1⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 911 => ⟨false, ⟨3, -1, -1, 2⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 944 => ⟨true, ⟨0, 4, -4, 2⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 945 => ⟨true, ⟨-2, 1, 4, -4⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 946 => ⟨false, ⟨0, 1, 1, -1⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 952 => ⟨true, ⟨0, -1, 4, -3⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 954 => ⟨false, ⟨3, -4, 4, -1⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 955 => ⟨false, ⟨-3, 4, 1, -3⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 2048 => ⟨true, ⟨2, -1, -1, 2⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 2049 => ⟨true, ⟨-4, 7, -4, 0⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 2052 => ⟨true, ⟨4, -9, 9, -3⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 2053 => ⟨true, ⟨2, -1, -1, 2⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 2054 => ⟨false, ⟨2, -4, 4, -1⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 2055 => ⟨false, ⟨2, -4, 4, -1⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 2080 => ⟨true, ⟨2, 1, -4, 4⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 2081 => ⟨true, ⟨-3, 4, -1, -1⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 2143 => ⟨false, ⟨-1, -1, 4, -3⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 2564 => ⟨true, ⟨-6, 6, 1, -4⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 2565 => ⟨true, ⟨0, -2, 4, -2⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 2566 => ⟨false, ⟨-3, 3, 1, -2⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 2567 => ⟨false, ⟨-3, 3, 1, -2⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 2570 => ⟨false, ⟨2, -4, 4, -1⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 2572 => ⟨true, ⟨-1, 1, 1, -1⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 2578 => ⟨false, ⟨3, -5, 4, 0⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 2579 => ⟨false, ⟨3, -5, 4, 0⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 2592 => ⟨true, ⟨2, -5, 6, -2⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 2593 => ⟨true, ⟨0, 3, -4, 3⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 2594 => ⟨false, ⟨0, 0, 1, 0⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 2600 => ⟨true, ⟨-1, 3, -2, 1⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 2602 => ⟨false, ⟨-3, 3, 1, -2⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 2603 => ⟨false, ⟨2, 0, -2, 3⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 2608 => ⟨true, ⟨0, 3, -4, 3⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 2609 => ⟨true, ⟨-2, 0, 4, -3⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 2610 => ⟨false, ⟨0, 0, 1, 0⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 2616 => ⟨true, ⟨0, -2, 4, -2⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 2688 => ⟨true, ⟨-1, 1, 1, -1⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 2689 => ⟨true, ⟨4, -9, 9, -3⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 2692 => ⟨true, ⟨1, 4, -7, 5⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 2693 => ⟨true, ⟨-1, 1, 1, -1⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 2695 => ⟨false, ⟨1, 1, -2, 2⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 3010 => ⟨false, ⟨0, -1, 3, -2⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 3011 => ⟨false, ⟨0, -1, 3, -2⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 3018 => ⟨false, ⟨-2, 4, -2, 0⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 3040 => ⟨true, ⟨5, -6, 3, 1⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 3041 => ⟨true, ⟨0, 4, -5, 3⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 3055 => ⟨false, ⟨0, -1, 3, -2⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 3154 => ⟨false, ⟨-2, 4, -3, 0⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 3155 => ⟨false, ⟨-2, 4, -3, 0⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 3162 => ⟨false, ⟨0, 4, -6, 3⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 3184 => ⟨true, ⟨1, -4, 5, -3⟩, ⟨-8, 8, 0, -5⟩⟩
+  | true, 3185 => ⟨true, ⟨3, -1, -3, 3⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 3858 => ⟨false, ⟨0, -3, 5, -4⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 3859 => ⟨false, ⟨0, -3, 5, -4⟩, ⟨0, -8, 13, -8⟩⟩
+  | true, 3871 => ⟨false, ⟨-2, 4, -3, 0⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 3874 => ⟨false, ⟨0, 0, 0, -1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 3875 => ⟨false, ⟨0, 0, 0, -1⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 3883 => ⟨false, ⟨3, -5, 3, -1⟩, ⟨-5, 13, -13, 5⟩⟩
+  | true, 3888 => ⟨true, ⟨3, -3, 0, 1⟩, ⟨5, -13, 13, -5⟩⟩
+  | true, 3889 => ⟨true, ⟨-3, 5, -3, -1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 3891 => ⟨false, ⟨0, 0, 0, -1⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 3900 => ⟨true, ⟨2, -3, 2, -1⟩, ⟨8, -13, 8, 0⟩⟩
+  | true, 4032 => ⟨true, ⟨0, -1, 2, -2⟩, ⟨-8, 13, -8, 0⟩⟩
+  | true, 4033 => ⟨true, ⟨5, -4, -1, 3⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 4034 => ⟨false, ⟨2, -1, -1, 1⟩, ⟨-5, 0, 8, -8⟩⟩
+  | true, 4035 => ⟨false, ⟨2, -1, -1, 1⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 4036 => ⟨true, ⟨-5, 9, -6, 0⟩, ⟨0, 8, -13, 8⟩⟩
+  | true, 4037 => ⟨true, ⟨0, -1, 2, -2⟩, ⟨8, -8, 0, 5⟩⟩
+  | true, 4064 => ⟨true, ⟨-3, 7, -6, 1⟩, ⟨5, 0, -8, 8⟩⟩
+  | true, 4065 => ⟨true, ⟨-1, -1, 4, -4⟩, ⟨8, -13, 8, 0⟩⟩
+  | k, w => (TileCode.unit k).follow (decodeWord w)
+
+public theorem followTab_eq (kite : Bool) (w : ℕ) :
+    followTab kite w = (TileCode.unit kite).follow (decodeWord w) := by
+  cases kite <;> unfold followTab <;> split <;> first | rfl | decide
 
 @[expose] public def checks (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
   let cert := certificate kite shape r
@@ -4952,273 +5220,27 @@ public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
       decide (Q.kite = k.kite ∧ Q.corners k.vertex = cert.center ∧
         Q.scale = shrink 6 * turn k.turn.val)
 
+/-- The same certificate check, reading the subdivision results from the table. -/
+@[expose] public def checksTab (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
+  let cert := certificate kite shape r
+  (rotatedStar shape r).all fun k =>
+    cert.words.any fun w =>
+      let Q := followTab kite w
+      decide (Q.kite = k.kite ∧ Q.corners k.vertex = cert.center ∧
+        Q.scale = shrink 6 * turn k.turn.val)
+
+public theorem checks_eq (kite : Bool) (shape : Fin 7) (r : Fin 10) :
+    checks kite shape r = checksTab kite shape r := by
+  simp only [checks, checksTab, followTab_eq]
+
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 200000000 in
 public theorem certificates_valid (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     checks kite shape r = true := by
+  rw [checks_eq]
   cases kite <;> fin_cases shape <;> fin_cases r <;> decide
 
 
-#eval (let T := (TileCode.unit false).follow (decodeWord 0); s!"  | false, 0 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1); s!"  | false, 1 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 4); s!"  | false, 4 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 5); s!"  | false, 5 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 16); s!"  | false, 16 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 17); s!"  | false, 17 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 20); s!"  | false, 20 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 21); s!"  | false, 21 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 23); s!"  | false, 23 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 80); s!"  | false, 80 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 81); s!"  | false, 81 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 84); s!"  | false, 84 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 85); s!"  | false, 85 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 86); s!"  | false, 86 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 87); s!"  | false, 87 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 92); s!"  | false, 92 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 97); s!"  | false, 97 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 192); s!"  | false, 192 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 193); s!"  | false, 193 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 194); s!"  | false, 194 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 195); s!"  | false, 195 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 196); s!"  | false, 196 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 197); s!"  | false, 197 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 198); s!"  | false, 198 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 202); s!"  | false, 202 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 206); s!"  | false, 206 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 224); s!"  | false, 224 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 225); s!"  | false, 225 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 226); s!"  | false, 226 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 227); s!"  | false, 227 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 236); s!"  | false, 236 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 238); s!"  | false, 238 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 240); s!"  | false, 240 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 241); s!"  | false, 241 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 250); s!"  | false, 250 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 255); s!"  | false, 255 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 257); s!"  | false, 257 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 327); s!"  | false, 327 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 336); s!"  | false, 336 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 337); s!"  | false, 337 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 338); s!"  | false, 338 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 339); s!"  | false, 339 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 340); s!"  | false, 340 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 341); s!"  | false, 341 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 344); s!"  | false, 344 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 346); s!"  | false, 346 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 348); s!"  | false, 348 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 350); s!"  | false, 350 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 368); s!"  | false, 368 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 369); s!"  | false, 369 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 391); s!"  | false, 391 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 528); s!"  | false, 528 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 529); s!"  | false, 529 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 532); s!"  | false, 532 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 533); s!"  | false, 533 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 534); s!"  | false, 534 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 540); s!"  | false, 540 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 783); s!"  | false, 783 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 896); s!"  | false, 896 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 897); s!"  | false, 897 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 900); s!"  | false, 900 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 901); s!"  | false, 901 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 902); s!"  | false, 902 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 903); s!"  | false, 903 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 904); s!"  | false, 904 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 906); s!"  | false, 906 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 907); s!"  | false, 907 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 908); s!"  | false, 908 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 911); s!"  | false, 911 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 944); s!"  | false, 944 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 945); s!"  | false, 945 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 946); s!"  | false, 946 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 952); s!"  | false, 952 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 954); s!"  | false, 954 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 955); s!"  | false, 955 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1348); s!"  | false, 1348 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1349); s!"  | false, 1349 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1350); s!"  | false, 1350 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1351); s!"  | false, 1351 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1354); s!"  | false, 1354 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1356); s!"  | false, 1356 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1362); s!"  | false, 1362 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1363); s!"  | false, 1363 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1376); s!"  | false, 1376 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1377); s!"  | false, 1377 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1378); s!"  | false, 1378 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1384); s!"  | false, 1384 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1386); s!"  | false, 1386 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1387); s!"  | false, 1387 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1392); s!"  | false, 1392 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1393); s!"  | false, 1393 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1394); s!"  | false, 1394 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1400); s!"  | false, 1400 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1408); s!"  | false, 1408 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1409); s!"  | false, 1409 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1412); s!"  | false, 1412 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1413); s!"  | false, 1413 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1414); s!"  | false, 1414 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1415); s!"  | false, 1415 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1419); s!"  | false, 1419 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1456); s!"  | false, 1456 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1457); s!"  | false, 1457 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1472); s!"  | false, 1472 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1473); s!"  | false, 1473 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1476); s!"  | false, 1476 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1477); s!"  | false, 1477 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 1479); s!"  | false, 1479 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 2130); s!"  | false, 2130 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 2131); s!"  | false, 2131 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 2138); s!"  | false, 2138 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 2160); s!"  | false, 2160 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 2161); s!"  | false, 2161 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3602); s!"  | false, 3602 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3603); s!"  | false, 3603 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3615); s!"  | false, 3615 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3618); s!"  | false, 3618 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3619); s!"  | false, 3619 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3627); s!"  | false, 3627 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3632); s!"  | false, 3632 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3633); s!"  | false, 3633 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3635); s!"  | false, 3635 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3644); s!"  | false, 3644 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3776); s!"  | false, 3776 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3777); s!"  | false, 3777 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3778); s!"  | false, 3778 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3779); s!"  | false, 3779 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3780); s!"  | false, 3780 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3781); s!"  | false, 3781 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3808); s!"  | false, 3808 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit false).follow (decodeWord 3809); s!"  | false, 3809 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 0); s!"  | true, 0 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 1); s!"  | true, 1 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 4); s!"  | true, 4 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 5); s!"  | true, 5 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 16); s!"  | true, 16 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 17); s!"  | true, 17 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 20); s!"  | true, 20 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 21); s!"  | true, 21 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 23); s!"  | true, 23 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 80); s!"  | true, 80 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 81); s!"  | true, 81 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 84); s!"  | true, 84 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 85); s!"  | true, 85 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 86); s!"  | true, 86 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 87); s!"  | true, 87 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 92); s!"  | true, 92 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 97); s!"  | true, 97 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 192); s!"  | true, 192 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 193); s!"  | true, 193 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 194); s!"  | true, 194 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 195); s!"  | true, 195 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 196); s!"  | true, 196 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 197); s!"  | true, 197 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 202); s!"  | true, 202 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 224); s!"  | true, 224 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 225); s!"  | true, 225 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 226); s!"  | true, 226 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 227); s!"  | true, 227 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 236); s!"  | true, 236 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 238); s!"  | true, 238 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 257); s!"  | true, 257 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 327); s!"  | true, 327 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 336); s!"  | true, 336 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 337); s!"  | true, 337 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 338); s!"  | true, 338 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 339); s!"  | true, 339 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 340); s!"  | true, 340 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 341); s!"  | true, 341 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 344); s!"  | true, 344 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 346); s!"  | true, 346 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 348); s!"  | true, 348 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 350); s!"  | true, 350 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 368); s!"  | true, 368 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 369); s!"  | true, 369 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 391); s!"  | true, 391 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 528); s!"  | true, 528 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 529); s!"  | true, 529 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 532); s!"  | true, 532 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 533); s!"  | true, 533 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 534); s!"  | true, 534 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 540); s!"  | true, 540 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 783); s!"  | true, 783 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 896); s!"  | true, 896 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 897); s!"  | true, 897 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 900); s!"  | true, 900 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 901); s!"  | true, 901 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 902); s!"  | true, 902 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 903); s!"  | true, 903 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 904); s!"  | true, 904 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 906); s!"  | true, 906 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 907); s!"  | true, 907 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 908); s!"  | true, 908 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 911); s!"  | true, 911 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 944); s!"  | true, 944 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 945); s!"  | true, 945 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 946); s!"  | true, 946 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 952); s!"  | true, 952 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 954); s!"  | true, 954 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 955); s!"  | true, 955 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2048); s!"  | true, 2048 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2049); s!"  | true, 2049 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2052); s!"  | true, 2052 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2053); s!"  | true, 2053 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2054); s!"  | true, 2054 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2055); s!"  | true, 2055 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2080); s!"  | true, 2080 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2081); s!"  | true, 2081 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2143); s!"  | true, 2143 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2564); s!"  | true, 2564 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2565); s!"  | true, 2565 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2566); s!"  | true, 2566 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2567); s!"  | true, 2567 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2570); s!"  | true, 2570 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2572); s!"  | true, 2572 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2578); s!"  | true, 2578 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2579); s!"  | true, 2579 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2592); s!"  | true, 2592 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2593); s!"  | true, 2593 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2594); s!"  | true, 2594 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2600); s!"  | true, 2600 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2602); s!"  | true, 2602 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2603); s!"  | true, 2603 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2608); s!"  | true, 2608 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2609); s!"  | true, 2609 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2610); s!"  | true, 2610 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2616); s!"  | true, 2616 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2688); s!"  | true, 2688 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2689); s!"  | true, 2689 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2692); s!"  | true, 2692 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2693); s!"  | true, 2693 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 2695); s!"  | true, 2695 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3010); s!"  | true, 3010 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3011); s!"  | true, 3011 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3018); s!"  | true, 3018 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3040); s!"  | true, 3040 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3041); s!"  | true, 3041 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3055); s!"  | true, 3055 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3154); s!"  | true, 3154 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3155); s!"  | true, 3155 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3162); s!"  | true, 3162 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3184); s!"  | true, 3184 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3185); s!"  | true, 3185 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3858); s!"  | true, 3858 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3859); s!"  | true, 3859 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3871); s!"  | true, 3871 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3874); s!"  | true, 3874 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3875); s!"  | true, 3875 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3883); s!"  | true, 3883 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3888); s!"  | true, 3888 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3889); s!"  | true, 3889 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3891); s!"  | true, 3891 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 3900); s!"  | true, 3900 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 4032); s!"  | true, 4032 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 4033); s!"  | true, 4033 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 4034); s!"  | true, 4034 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 4035); s!"  | true, 4035 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 4036); s!"  | true, 4036 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 4037); s!"  | true, 4037 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 4064); s!"  | true, 4064 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
-#eval (let T := (TileCode.unit true).follow (decodeWord 4065); s!"  | true, 4065 => ⟨{if T.kite then "true" else "false"}, ⟨{T.center.c0}, {T.center.c1}, {T.center.c2}, {T.center.c3}⟩, ⟨{T.scale.c0}, {T.scale.c1}, {T.scale.c2}, {T.scale.c3}⟩⟩")
 
 /-- All corners of each rotated candidate star have witnesses at a common
 point, after six subdivisions of either kind of starting tile. -/
