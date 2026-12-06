@@ -4946,7 +4946,7 @@ public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
         Q.scale = shrink 6 * turn k.turn.val)
 
 set_option maxRecDepth 20000 in
-set_option maxHeartbeats 5000000 in
+set_option maxHeartbeats 200000000 in
 public theorem certificates_valid (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     checks kite shape r = true := by
   cases kite <;> fin_cases shape <;> fin_cases r <;> decide
