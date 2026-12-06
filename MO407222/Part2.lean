@@ -6845,14 +6845,16 @@ public theorem shear_image_hull (m : ℝ) {S : Set Plane}
     have hs : convexHull ℝ S ⊆ LinearMap.snd ℝ ℝ ℝ ⁻¹' Ici (0 : ℝ) :=
       convexHull_min h ((convex_Ici _).linear_preimage _)
     intro p hp
+    have h2 : 0 ≤ p.2 := by simpa using hs hp
     change (p.1 + m * |p.2|, p.2) = (p.1 + m * p.2, p.2)
-    rw [abs_of_nonneg (hs hp)]
+    rw [abs_of_nonneg h2]
   · apply step (-m)
     have hs : convexHull ℝ S ⊆ LinearMap.snd ℝ ℝ ℝ ⁻¹' Iic (0 : ℝ) :=
       convexHull_min h ((convex_Iic _).linear_preimage _)
     intro p hp
+    have h2 : p.2 ≤ 0 := by simpa using hs hp
     change (p.1 + m * |p.2|, p.2) = (p.1 + -m * p.2, p.2)
-    rw [abs_of_nonpos (hs hp), mul_neg, neg_mul]
+    rw [abs_of_nonpos h2, mul_neg, neg_mul]
 
 @[expose] public noncomputable def wingShearAmount (kite : Bool) : ℝ :=
   (penroseAxis kite / 2 - penroseWingX) / penroseWingY
