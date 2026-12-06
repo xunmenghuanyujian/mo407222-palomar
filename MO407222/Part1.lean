@@ -166,7 +166,8 @@ public instance isProbabilityMeasure_uniformOfFinset_fin (k : ℕ) [NeZero k] :
     IsProbabilityMeasure (Measure.uniformOfFinset (Finset.univ : Finset (Fin k))) where
   measure_univ := by
     rw [Measure.uniformOfFinset_apply]
-    simp [Finset.card_univ, NeZero.ne k]
+    simp
+    exact ENNReal.div_self (by simpa using NeZero.ne k) (by simp)
 
 /-- A fixed tile in the full infinite coloring. Summing indicators of reachability
 gives infinite size to an infinite monochromatic cluster. -/
