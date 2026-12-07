@@ -4946,11 +4946,11 @@ public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
 
 @[expose] public def checks (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
   let cert := certificate kite shape r
+  let results := cert.words.map fun w => ((TileCode.unit kite).follow (decodeWord w), w)
   (rotatedStar shape r).all fun k =>
-    cert.words.any fun w =>
-      let Q := (TileCode.unit kite).follow (decodeWord w)
-      decide (Q.kite = k.kite ∧ Q.corners k.vertex = cert.center ∧
-        Q.scale = shrink 6 * turn k.turn.val)
+    results.any fun p =>
+      decide (p.1.kite = k.kite ∧ p.1.corners k.vertex = cert.center ∧
+        p.1.scale = shrink 6 * turn k.turn.val)
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
@@ -4971,8 +4971,10 @@ public theorem star_has_coded_paths (kite : Bool) (shape : Fin 7) (r : Fin 10) :
   intro k hk
   have h := certificates_valid kite shape r
   unfold checks at h
-  obtain ⟨w, _, hw⟩ := List.any_eq_true.mp (List.all_eq_true.mp h k hk)
-  exact ⟨decodeWord w, decodeWord_length w, of_decide_eq_true hw⟩
+  obtain ⟨p, hp_mem, hp⟩ := List.any_eq_true.mp (List.all_eq_true.mp h k hk)
+  obtain ⟨w, _, hw⟩ := List.mem_map.mp hp_mem
+  rw [← hw] at hp
+  exact ⟨decodeWord w, decodeWord_length w, of_decide_eq_true hp⟩
 
 #print axioms star_has_coded_paths
 
