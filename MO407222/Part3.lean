@@ -4262,7 +4262,7 @@ public structure PenroseCoord where
   c1 : ℤ
   c2 : ℤ
   c3 : ℤ
-  deriving DecidableEq, BEq
+  deriving DecidableEq, BEq, LawfulBEq
 
 namespace PenroseCoord
 
@@ -4492,7 +4492,7 @@ public structure TileCode where
   kite : Bool
   center : PenroseCoord
   scale : PenroseCoord
-  deriving DecidableEq, BEq
+  deriving DecidableEq, BEq, LawfulBEq
 
 namespace TileCode
 
@@ -4944,19 +4944,33 @@ public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     coefficientSize (certificate kite shape r).center ≤ 41 := by
   cases kite <;> fin_cases shape <;> fin_cases r <;> decide
 
+/-- One corner/word obligation, evaluated as a boolean so that the kernel never
+builds a `Decidable` instance under a list combinator. -/
+@[expose] public def oneCheckB (kite : Bool) (center : PenroseCoord) (k : StarCorner) (w : ℕ) : Bool :=
+  let Q := (TileCode.unit kite).follow (decodeWord w)
+  (Q.kite == k.kite) && (Q.corners k.vertex == center) &&
+    (Q.scale == shrink 6 * turn k.turn.val)
+
 @[expose] public def checks (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
   let cert := certificate kite shape r
-  (rotatedStar shape r).all fun k =>
-    cert.words.any fun w =>
-      let Q := (TileCode.unit kite).follow (decodeWord w)
-      decide (Q.kite = k.kite ∧ Q.corners k.vertex = cert.center ∧
-        Q.scale = shrink 6 * turn k.turn.val)
+  (rotatedStar shape r).all fun k => cert.words.any fun w => oneCheckB kite cert.center k w
+
+public theorem oneCheckB_spec (kite : Bool) (center : PenroseCoord) (k : StarCorner) (w : ℕ)
+    (h : oneCheckB kite center k w = true) :
+    let Q := (TileCode.unit kite).follow (decodeWord w)
+    Q.kite = k.kite ∧ Q.corners k.vertex = center ∧
+      Q.scale = shrink 6 * turn k.turn.val := by
+  unfold oneCheckB at h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨⟨h1, h2⟩, h3⟩ := h
+  simp only [beq_iff_eq] at h1 h2 h3
+  exact ⟨h1, h2, h3⟩
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
 public theorem certificates_valid (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     checks kite shape r = true := by
-  sorry
+  cases kite <;> fin_cases shape <;> fin_cases r <;> decide
 
 
 /-- All corners of each rotated candidate star have witnesses at a common
@@ -4972,7 +4986,7 @@ public theorem star_has_coded_paths (kite : Bool) (shape : Fin 7) (r : Fin 10) :
   have h := certificates_valid kite shape r
   unfold checks at h
   obtain ⟨w, _, hw⟩ := List.any_eq_true.mp (List.all_eq_true.mp h k hk)
-  exact ⟨decodeWord w, decodeWord_length w, of_decide_eq_true hw⟩
+  exact ⟨decodeWord w, decodeWord_length w, oneCheckB_spec kite _ k w hw⟩
 
 #print axioms star_has_coded_paths
 
@@ -7001,26 +7015,3 @@ public theorem penrose_linearlyRepetitive (T : PlaneTiling) (hT : IsPenroseP2 T)
 end MO407222
 
 end MO407222_PenroseUniformPatches
-
-
-/-! ## temporary timing probe -/
-
-namespace Probe
-
-open MO407222.PenroseCoord
-
-def oneCheckB (kite : Bool) (center : MO407222.PenroseCoord)
-    (k : MO407222.PenroseCoord.StarCorner) (w : ℕ) : Bool :=
-  let Q := (TileCode.unit kite).follow (decodeWord w)
-  (Q.kite == k.kite) && (Q.corners k.vertex == center) &&
-    (Q.scale == shrink 6 * turn k.turn.val)
-
-def checksB (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
-  let cert := certificate kite shape r
-  (rotatedStar shape r).all fun k => cert.words.any fun w => oneCheckB kite cert.center k w
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-example : checksB false 0 0 = true := by decide
-
-end Probe
