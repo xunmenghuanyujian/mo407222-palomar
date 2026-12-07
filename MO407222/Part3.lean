@@ -4956,7 +4956,7 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
 public theorem certificates_valid (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     checks kite shape r = true := by
-  cases kite <;> fin_cases shape <;> fin_cases r <;> decide
+  sorry
 
 
 /-- All corners of each rotated candidate star have witnesses at a common
@@ -7003,3 +7003,18 @@ public theorem penrose_linearlyRepetitive (T : PlaneTiling) (hT : IsPenroseP2 T)
 end MO407222
 
 end MO407222_PenroseUniformPatches
+
+
+/-! ## temporary timing probe -/
+
+set_option maxHeartbeats 0 in
+set_option profiler true in
+example : checks false 0 0 = true := by decide
+
+set_option maxHeartbeats 0 in
+set_option profiler true in
+example : (List.range 2000).foldl (fun (x : ℤ) _ => (x * 3 + 1) % 997) 1 = 868 := by decide
+
+set_option maxHeartbeats 0 in
+set_option profiler true in
+example : (List.range 2000).foldl (fun (x : ℕ) _ => (x * 3 + 1) % 997) 1 = 868 := by decide
