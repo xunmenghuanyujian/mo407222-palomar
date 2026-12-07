@@ -7007,14 +7007,17 @@ end MO407222_PenroseUniformPatches
 
 /-! ## temporary timing probe -/
 
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 set_option profiler true in
-example : checks false 0 0 = true := by decide
+example : MO407222.PenroseCoord.checks false 0 0 = true := by decide
 
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 set_option profiler true in
-example : (List.range 2000).foldl (fun (x : ℤ) _ => (x * 3 + 1) % 997) 1 = 868 := by decide
+example : (List.range 500).foldl (fun (x : ℤ) _ => (x * 3 + 1) % 997) 1 = 13 := by decide
 
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 set_option profiler true in
-example : (List.range 2000).foldl (fun (x : ℕ) _ => (x * 3 + 1) % 997) 1 = 868 := by decide
+example : (List.range 500).foldl (fun (x : ℕ) _ => (x * 3 + 1) % 997) 1 = 13 := by decide
