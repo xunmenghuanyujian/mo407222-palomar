@@ -7009,7 +7009,8 @@ namespace Probe
 
 open MO407222.PenroseCoord
 
-def oneCheckB (kite : Bool) (center : PenroseCoord) (k : StarCorner) (w : ℕ) : Bool :=
+def oneCheckB (kite : Bool) (center : MO407222.PenroseCoord)
+    (k : MO407222.PenroseCoord.StarCorner) (w : ℕ) : Bool :=
   let Q := (TileCode.unit kite).follow (decodeWord w)
   (Q.kite == k.kite) && (Q.corners k.vertex == center) &&
     (Q.scale == shrink 6 * turn k.turn.val)
