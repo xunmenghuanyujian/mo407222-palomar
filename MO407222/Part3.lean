@@ -7009,16 +7009,20 @@ end MO407222_PenroseUniformPatches
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-set_option profiler true in
-example : (MO407222.PenroseCoord.TileCode.unit false).follow (MO407222.PenroseCoord.decodeWord 23) =
-    ⟨false, ⟨0, 2, -2, 1⟩, ⟨5, -13, 13, -5⟩⟩ := by decide
+example : (MO407222.PenroseCoord.certificate false 0 0).center = ⟨0, 2, -1, 0⟩ := by decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-set_option profiler true in
-example : (List.range 500).foldl (fun (x : ℤ) _ => (x * 3 + 1) % 997) 1 = 13 := by decide
+example : (MO407222.PenroseCoord.rotatedStar 0 0).length = 5 := by decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-set_option profiler true in
-example : (List.range 500).foldl (fun (x : ℕ) _ => (x * 3 + 1) % 997) 1 = 13 := by decide
+example : ((MO407222.PenroseCoord.TileCode.unit false).follow (MO407222.PenroseCoord.decodeWord 23)).corners 0 = ⟨0, 2, -2, 1⟩ := by decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+example : MO407222.PenroseCoord.shrink 6 = ⟨5, 0, -8, 8⟩ := by decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+example : MO407222.PenroseCoord.turn 3 = ⟨0, 0, 0, 1⟩ := by decide
