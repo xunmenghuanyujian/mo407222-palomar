@@ -7010,7 +7010,8 @@ end MO407222_PenroseUniformPatches
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 set_option profiler true in
-example : MO407222.PenroseCoord.checks false 0 0 = true := by decide
+example : (MO407222.PenroseCoord.TileCode.unit false).follow (MO407222.PenroseCoord.decodeWord 23) =
+    ⟨false, ⟨0, 2, -2, 1⟩, ⟨5, -13, 13, -5⟩⟩ := by decide
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
