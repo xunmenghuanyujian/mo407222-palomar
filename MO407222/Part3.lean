@@ -4948,8 +4948,8 @@ public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
 certificate term is not duplicated into the closure. -/
 @[expose] public def oneCheck (kite : Bool) (center : PenroseCoord) (k : StarCorner) (w : ℕ) : Bool :=
   let Q := (TileCode.unit kite).follow (decodeWord w)
-  decide (Q.kite = k.kite ∧ Q.corners k.vertex = center ∧
-    Q.scale = shrink 6 * turn k.turn.val)
+  decide (Q.kite = k.kite) && decide (Q.corners k.vertex = center) &&
+    decide (Q.scale = shrink 6 * turn k.turn.val)
 
 @[expose] public def checks (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
   let cert := certificate kite shape r
