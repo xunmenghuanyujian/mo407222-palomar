@@ -4262,7 +4262,16 @@ public structure PenroseCoord where
   c1 : ℤ
   c2 : ℤ
   c3 : ℤ
-  deriving DecidableEq, BEq, LawfulBEq
+  deriving DecidableEq
+
+public instance : BEq PenroseCoord :=
+  ⟨fun a b => a.c0 == b.c0 && a.c1 == b.c1 && a.c2 == b.c2 && a.c3 == b.c3⟩
+
+public instance : LawfulBEq PenroseCoord where
+  eqb_eq a b := by
+    cases a
+    cases b
+    simp [Bool.and_eq_true, beq_iff_eq, and_assoc]
 
 namespace PenroseCoord
 
@@ -4492,7 +4501,7 @@ public structure TileCode where
   kite : Bool
   center : PenroseCoord
   scale : PenroseCoord
-  deriving DecidableEq, BEq, LawfulBEq
+  deriving DecidableEq
 
 namespace TileCode
 
