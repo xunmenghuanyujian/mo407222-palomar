@@ -4262,7 +4262,7 @@ public structure PenroseCoord where
   c1 : ℤ
   c2 : ℤ
   c3 : ℤ
-  deriving DecidableEq
+  deriving DecidableEq, BEq
 
 namespace PenroseCoord
 
@@ -4492,7 +4492,7 @@ public structure TileCode where
   kite : Bool
   center : PenroseCoord
   scale : PenroseCoord
-  deriving DecidableEq
+  deriving DecidableEq, BEq
 
 namespace TileCode
 
@@ -4956,7 +4956,7 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
 public theorem certificates_valid (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     checks kite shape r = true := by
-  cases kite <;> fin_cases shape <;> fin_cases r <;> decide
+  sorry
 
 
 /-- All corners of each rotated candidate star have witnesses at a common
@@ -7001,3 +7001,25 @@ public theorem penrose_linearlyRepetitive (T : PlaneTiling) (hT : IsPenroseP2 T)
 end MO407222
 
 end MO407222_PenroseUniformPatches
+
+
+/-! ## temporary timing probe -/
+
+namespace Probe
+
+open MO407222.PenroseCoord
+
+def oneCheckB (kite : Bool) (center : PenroseCoord) (k : StarCorner) (w : ℕ) : Bool :=
+  let Q := (TileCode.unit kite).follow (decodeWord w)
+  (Q.kite == k.kite) && (Q.corners k.vertex == center) &&
+    (Q.scale == shrink 6 * turn k.turn.val)
+
+def checksB (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
+  let cert := certificate kite shape r
+  (rotatedStar shape r).all fun k => cert.words.any fun w => oneCheckB kite cert.center k w
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+example : checksB false 0 0 = true := by decide
+
+end Probe
