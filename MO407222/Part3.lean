@@ -4268,7 +4268,8 @@ public instance : BEq PenroseCoord :=
   ⟨fun a b => a.c0 == b.c0 && a.c1 == b.c1 && a.c2 == b.c2 && a.c3 == b.c3⟩
 
 public instance : LawfulBEq PenroseCoord where
-  rfl a := by
+  rfl := by
+    intro a
     cases a
     simp [Bool.and_eq_true]
   eq_of_beq := by
