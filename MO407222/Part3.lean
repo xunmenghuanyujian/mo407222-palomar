@@ -4944,13 +4944,17 @@ public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     coefficientSize (certificate kite shape r).center ≤ 41 := by
   cases kite <;> fin_cases shape <;> fin_cases r <;> decide
 
+/-- One corner/word obligation, with the target centre passed by value so the
+certificate term is not duplicated into the closure. -/
+@[expose] public def oneCheck (kite : Bool) (center : PenroseCoord) (k : StarCorner) (w : ℕ) : Bool :=
+  let Q := (TileCode.unit kite).follow (decodeWord w)
+  decide (Q.kite = k.kite ∧ Q.corners k.vertex = center ∧
+    Q.scale = shrink 6 * turn k.turn.val)
+
 @[expose] public def checks (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
   let cert := certificate kite shape r
-  let results := cert.words.map fun w => ((TileCode.unit kite).follow (decodeWord w), w)
   (rotatedStar shape r).all fun k =>
-    results.any fun p =>
-      decide (p.1.kite = k.kite ∧ p.1.corners k.vertex = cert.center ∧
-        p.1.scale = shrink 6 * turn k.turn.val)
+    cert.words.any fun w => oneCheck kite cert.center k w
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
@@ -7007,20 +7011,6 @@ end MO407222_PenroseUniformPatches
 
 /-! ## temporary timing probe -/
 
-namespace Probe
-
-open MO407222.PenroseCoord
-
-def checkOne (kite : Bool) (shape : Fin 7) (r : Fin 10) (i : Fin 5) : Bool :=
-  let cert := certificate kite shape r
-  let k := (rotatedStar shape r).get i
-  cert.words.any fun w =>
-    let Q := (TileCode.unit kite).follow (decodeWord w)
-    decide (Q.kite = k.kite ∧ Q.corners k.vertex = cert.center ∧
-      Q.scale = shrink 6 * turn k.turn.val)
-
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-example : checkOne false 0 0 0 = true := by decide
-
-end Probe
+example : MO407222.PenroseCoord.checks false 0 0 = true := by decide
