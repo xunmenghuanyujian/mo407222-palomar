@@ -7007,22 +7007,20 @@ end MO407222_PenroseUniformPatches
 
 /-! ## temporary timing probe -/
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-example : (MO407222.PenroseCoord.certificate false 0 0).center = ⟨0, 2, -1, 0⟩ := by decide
+namespace Probe
+
+open MO407222.PenroseCoord
+
+def checkOne (kite : Bool) (shape : Fin 7) (r : Fin 10) (i : Fin 5) : Bool :=
+  let cert := certificate kite shape r
+  let k := (rotatedStar shape r).get i
+  cert.words.any fun w =>
+    let Q := (TileCode.unit kite).follow (decodeWord w)
+    decide (Q.kite = k.kite ∧ Q.corners k.vertex = cert.center ∧
+      Q.scale = shrink 6 * turn k.turn.val)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-example : (MO407222.PenroseCoord.rotatedStar 0 0).length = 5 := by decide
+example : checkOne false 0 0 0 = true := by decide
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-example : ((MO407222.PenroseCoord.TileCode.unit false).follow (MO407222.PenroseCoord.decodeWord 23)).corners 0 = ⟨0, 2, -2, 1⟩ := by decide
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-example : MO407222.PenroseCoord.shrink 6 = ⟨5, 0, -8, 8⟩ := by decide
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-example : MO407222.PenroseCoord.turn 3 = ⟨0, 0, 0, 1⟩ := by decide
+end Probe
