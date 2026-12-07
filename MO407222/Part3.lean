@@ -4268,10 +4268,23 @@ public instance : BEq PenroseCoord :=
   ⟨fun a b => a.c0 == b.c0 && a.c1 == b.c1 && a.c2 == b.c2 && a.c3 == b.c3⟩
 
 public instance : LawfulBEq PenroseCoord where
-  eqb_eq a b := by
+  rfl a := by
     cases a
-    cases b
-    simp [Bool.and_eq_true, beq_iff_eq, and_assoc]
+    simp [Bool.and_eq_true]
+  eq_of_beq := by
+    intro a b h
+    cases a with
+    | mk a0 a1 a2 a3 =>
+      cases b with
+      | mk b0 b1 b2 b3 =>
+        simp only [Bool.and_eq_true] at h
+        obtain ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩ := h
+        simp only [beq_iff_eq] at h0 h1 h2 h3
+        subst h0
+        subst h1
+        subst h2
+        subst h3
+        rfl
 
 namespace PenroseCoord
 
