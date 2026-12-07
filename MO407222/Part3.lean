@@ -4944,23 +4944,19 @@ public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     coefficientSize (certificate kite shape r).center ≤ 41 := by
   cases kite <;> fin_cases shape <;> fin_cases r <;> decide
 
-/-- One corner/word obligation, with the target centre passed by value so the
-certificate term is not duplicated into the closure. -/
-@[expose] public def oneCheck (kite : Bool) (center : PenroseCoord) (k : StarCorner) (w : ℕ) : Bool :=
-  let Q := (TileCode.unit kite).follow (decodeWord w)
-  decide (Q.kite = k.kite) && decide (Q.corners k.vertex = center) &&
-    decide (Q.scale = shrink 6 * turn k.turn.val)
-
 @[expose] public def checks (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
   let cert := certificate kite shape r
   (rotatedStar shape r).all fun k =>
-    cert.words.any fun w => oneCheck kite cert.center k w
+    cert.words.any fun w =>
+      let Q := (TileCode.unit kite).follow (decodeWord w)
+      decide (Q.kite = k.kite ∧ Q.corners k.vertex = cert.center ∧
+        Q.scale = shrink 6 * turn k.turn.val)
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
 public theorem certificates_valid (kite : Bool) (shape : Fin 7) (r : Fin 10) :
     checks kite shape r = true := by
-  sorry
+  cases kite <;> fin_cases shape <;> fin_cases r <;> decide
 
 
 /-- All corners of each rotated candidate star have witnesses at a common
@@ -4975,10 +4971,8 @@ public theorem star_has_coded_paths (kite : Bool) (shape : Fin 7) (r : Fin 10) :
   intro k hk
   have h := certificates_valid kite shape r
   unfold checks at h
-  obtain ⟨p, hp_mem, hp⟩ := List.any_eq_true.mp (List.all_eq_true.mp h k hk)
-  obtain ⟨w, _, hw⟩ := List.mem_map.mp hp_mem
-  rw [← hw] at hp
-  exact ⟨decodeWord w, decodeWord_length w, of_decide_eq_true hp⟩
+  obtain ⟨w, _, hw⟩ := List.any_eq_true.mp (List.all_eq_true.mp h k hk)
+  exact ⟨decodeWord w, decodeWord_length w, of_decide_eq_true hw⟩
 
 #print axioms star_has_coded_paths
 
@@ -7007,10 +7001,3 @@ public theorem penrose_linearlyRepetitive (T : PlaneTiling) (hT : IsPenroseP2 T)
 end MO407222
 
 end MO407222_PenroseUniformPatches
-
-
-/-! ## temporary timing probe -/
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-example : MO407222.PenroseCoord.checks false 0 0 = true := by decide
