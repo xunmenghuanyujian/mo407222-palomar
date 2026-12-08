@@ -4264,28 +4264,16 @@ public structure PenroseCoord where
   c3 : ℤ
   deriving DecidableEq
 
-public instance : BEq PenroseCoord :=
-  ⟨fun a b => a.c0 == b.c0 && a.c1 == b.c1 && a.c2 == b.c2 && a.c3 == b.c3⟩
+/-- Boolean equality on coordinates, so the kernel compares integers directly. -/
+@[expose] public def coordBeq (a b : PenroseCoord) : Bool :=
+  a.c0 == b.c0 && a.c1 == b.c1 && a.c2 == b.c2 && a.c3 == b.c3
 
-public instance : LawfulBEq PenroseCoord where
-  rfl := by
-    intro a
-    cases a
-    simp [Bool.and_eq_true]
-  eq_of_beq := by
-    intro a b h
-    cases a with
-    | mk a0 a1 a2 a3 =>
-      cases b with
-      | mk b0 b1 b2 b3 =>
-        simp only [Bool.and_eq_true] at h
-        obtain ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩ := h
-        simp only [beq_iff_eq] at h0 h1 h2 h3
-        subst h0
-        subst h1
-        subst h2
-        subst h3
-        rfl
+public theorem coordBeq_eq (a b : PenroseCoord) : coordBeq a b = true ↔ a = b := by
+  cases a with
+  | mk a0 a1 a2 a3 =>
+    cases b with
+    | mk b0 b1 b2 b3 =>
+      simp [coordBeq, Bool.and_eq_true, beq_iff_eq, and_assoc]
 
 namespace PenroseCoord
 
@@ -4971,8 +4959,8 @@ public theorem certificate_size_le (kite : Bool) (shape : Fin 7) (r : Fin 10) :
 builds a `Decidable` instance under a list combinator. -/
 @[expose] public def oneCheckB (kite : Bool) (center : PenroseCoord) (k : StarCorner) (w : ℕ) : Bool :=
   let Q := (TileCode.unit kite).follow (decodeWord w)
-  (Q.kite == k.kite) && (Q.corners k.vertex == center) &&
-    (Q.scale == shrink 6 * turn k.turn.val)
+  (Q.kite == k.kite) &&
+    (coordBeq (Q.corners k.vertex) center && coordBeq Q.scale (shrink 6 * turn k.turn.val))
 
 @[expose] public def checks (kite : Bool) (shape : Fin 7) (r : Fin 10) : Bool :=
   let cert := certificate kite shape r
@@ -4983,11 +4971,8 @@ public theorem oneCheckB_spec (kite : Bool) (center : PenroseCoord) (k : StarCor
     let Q := (TileCode.unit kite).follow (decodeWord w)
     Q.kite = k.kite ∧ Q.corners k.vertex = center ∧
       Q.scale = shrink 6 * turn k.turn.val := by
-  unfold oneCheckB at h
-  simp only [Bool.and_eq_true] at h
-  obtain ⟨⟨h1, h2⟩, h3⟩ := h
-  simp only [beq_iff_eq] at h1 h2 h3
-  exact ⟨h1, h2, h3⟩
+  simp only [oneCheckB, Bool.and_eq_true, coordBeq_eq, beq_iff_eq] at h
+  exact h
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
