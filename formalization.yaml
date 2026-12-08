@@ -35,20 +35,6 @@ sources:
       reproves, so the relationship is recorded as `other` rather than as an
       independent proof of a published result. The partial counts quoted in the
       post are used as context only; no statement from it is imported as a lemma.
-  - title: "Private working notes 870112, 649653, 868032"
-    id: "project notes 870112, 649653, 868032 (author's working notes; not publicly available)"
-    type: "private notes"
-    location: "author's working notes"
-    relationship: "background"
-    note: >-
-      Three private working notes of the author. They are not publicly available
-      and cannot be independently confirmed. Note 870112 supplied the finite
-      inclusion-exclusion computation that the finite clause formalizes; notes
-      649653 and 868032 record the square/rhombille comparisons that suggested
-      the negative answer to the corner-valence question. They are background:
-      nothing from them is imported as a lemma, and every claim they motivated is
-      proved in this repository.
-
 classification:
   arxiv: ["math.CO", "math.PR"]
   msc2020: ["05B45", "60K35", "52C20"]

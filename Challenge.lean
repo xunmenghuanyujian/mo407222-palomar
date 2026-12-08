@@ -16,14 +16,12 @@ color law. For a spatially typical cell or cluster we use increasing square
 windows and extended nonnegative limits wherever they exist. This specifies how
 to weight inequivalent cells in an aperiodic tiling.
 
-The finite answer uses inclusion-exclusion, following the author's private
-working note 870112 (not publicly available). For each of the four named
-families the target asks for convergence of the spatial limiting mean, the limit
-being represented by the liminf of the finite-window edge sums. Wolfgang poses
-corner universality as a question. The final conjuncts give a negative answer
-for each sampling law, over plane tilings in general, suggested by the
-square/rhombille comparisons in the author's private working notes 649653 and
-868032.
+The finite answer uses inclusion-exclusion. For each of the four named families
+the target asks for convergence of the spatial limiting mean, the limit being
+represented by the liminf of the finite-window edge sums. Wolfgang poses corner
+universality as a question. The final conjuncts give a negative answer for each
+sampling law, over plane tilings in general; the square and rhombille tilings
+are the motivating comparison.
 -/
 
 namespace OMA.S_mo_407222
