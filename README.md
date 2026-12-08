@@ -25,18 +25,16 @@ For the square, triangular, hexagonal and Penrose kite-and-dart families:
 
 ## Build status
 
-* **Lean 4.33.1 + Mathlib** (the toolchain the development was written
-  against): the whole development, `Challenge` and `Solution` compile; no
-  `sorry`; `#print axioms OMA.S_mo_407222.main` reports exactly
+* **Lean v4.37.0-rc2** (this repository's toolchain, Palomar's minimum): all
+  modules compile. `MO407222.Part1` 38 s, `Part2` 74 s, `Part3` 50 s,
+  `Solution` 1.5 s on a GitHub-hosted 4-core runner; `Challenge.lean` also
+  compiles on its own. No `sorry` outside the statement module, and
+  `#print axioms OMA.S_mo_407222.main` reports exactly
   `[propext, Classical.choice, Quot.sound]`.
-* **Lean v4.37.0-rc2** (this repository's `lean-toolchain`, which is Palomar's
-  minimum): everything compiles except
-  `MO407222.PenroseCoord.certificates_valid`. That theorem checks a table of
-  140 subdivision certificates with `decide`, i.e. it makes the kernel evaluate
-  a few thousand six-step tile subdivisions. On v4.37.0-rc2 that reduction is
-  one to two orders of magnitude slower than on v4.33.1 and does not finish
-  within a six-hour CI job. Everything before it in `Part3.lean` builds in
-  about a minute.
+
+* **Lean 4.33.1 + Mathlib** (the toolchain the development was written
+  against): the whole development, `Challenge` and `Solution` also compile,
+  with the same axiom set.
 
 `VERIFICATION.md` records the commands, dates and the measurements behind these
 statements.
