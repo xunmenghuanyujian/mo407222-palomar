@@ -27,14 +27,15 @@ sources:
     id: "https://mathoverflow.net/questions/407222"
     type: "web post"
     location: "question statement"
-    relationship: "other"
+    relationship: "formalizes"
     note: >-
       The post poses the problem: it asks for the mean cluster size in the four
       named tiling families, and it asks whether the limiting mean is determined
-      by the limiting corner valence. It states no theorem that this development
-      reproves, so the relationship is recorded as `other` rather than as an
-      independent proof of a published result. The partial counts quoted in the
-      post are used as context only; no statement from it is imported as a lemma.
+      by the limiting corner valence. The formalization formalizes that question
+      as a Lean statement and supplies its answer; the answer itself is first
+      presented in this development, and no theorem stated in the post is
+      reproved. The partial counts quoted there are used as context only; no
+      statement from it is imported as a lemma.
 classification:
   arxiv: ["math.CO", "math.PR"]
   msc2020: ["05B45", "60K35", "52C20"]
