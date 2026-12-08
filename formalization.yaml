@@ -7,27 +7,47 @@ project:
     Formal solution of MathOverflow question 407222. Colours are drawn
     independently and uniformly, and one samples either a cluster uniformly or a
     cell uniformly. The development proves the exact finite inclusion-exclusion
-    identity for every finite patch, the infinite fixed-tile mean, and
-    convergence of the spatial limiting mean to an explicit edge-sum value for
-    the square, triangular, hexagonal and Penrose kite-and-dart families. It
-    also proves that the limiting mean is not determined by the limiting corner
-    valence, for either sampling convention, so the corner-universality question
-    posed in the question has a negative answer.
+    identity for every finite patch, the infinite fixed-tile mean, and, for the
+    square, triangular, hexagonal and Penrose kite-and-dart families,
+    convergence of the spatial limiting mean, the limit being represented by the
+    liminf of the finite-window edge sums and not evaluated separately for those
+    families. For plane tilings in general it also proves that the limiting mean
+    is not determined by the limiting corner valence, under either sampling
+    convention, so the corner-universality question posed in the source has a
+    negative answer.
   authors: ["xunmenghuanyujian"]
   responsible_maintainers: ["xunmenghuanyujian"]
   license: "MIT"
 
 sources:
-  - title: "Mean monochromatic cluster size in plane tilings"
-    authors: ["Wolfgang (MathOverflow user)"]
+  - title: "Mean monochromatic cluster size in plane tilings (MathOverflow question 407222)"
+    contributors:
+      - name: "Wolfgang"
+        role: "problem-proposer"
     id: "https://mathoverflow.net/questions/407222"
     type: "web post"
     location: "question statement"
-    relationship: "independently-proves"
+    relationship: "other"
     note: >-
-      The formalization answers the question as stated: the four named tiling
-      families, the exact finite sums, the spatial limiting means, and the
-      negative answer to the corner-valence question.
+      The post poses the problem: it asks for the mean cluster size in the four
+      named tiling families, and it asks whether the limiting mean is determined
+      by the limiting corner valence. It states no theorem that this development
+      reproves, so the relationship is recorded as `other` rather than as an
+      independent proof of a published result. The partial counts quoted in the
+      post are used as context only; no statement from it is imported as a lemma.
+  - title: "Private working notes 870112, 649653, 868032"
+    id: "project notes 870112, 649653, 868032 (author's working notes; not publicly available)"
+    type: "private notes"
+    location: "author's working notes"
+    relationship: "background"
+    note: >-
+      Three private working notes of the author. They are not publicly available
+      and cannot be independently confirmed. Note 870112 supplied the finite
+      inclusion-exclusion computation that the finite clause formalizes; notes
+      649653 and 868032 record the square/rhombille comparisons that suggested
+      the negative answer to the corner-valence question. They are background:
+      nothing from them is imported as a lemma, and every claim they motivated is
+      proved in this repository.
 
 classification:
   arxiv: ["math.CO", "math.PR"]
@@ -36,9 +56,11 @@ classification:
 status:
   scope: >-
     All four named families (square, triangular, hexagonal, Penrose
-    kite-and-dart) and both sampling conventions (uniform cluster, uniform
-    cell). The general corner-universality question is answered negatively by
-    explicit counterexample families rather than by a classification.
+    kite-and-dart) for the finite, fixed-tile and spatial-convergence clauses,
+    and both sampling conventions (uniform cluster, uniform cell). The
+    corner-universality question is answered negatively for plane tilings in
+    general, by explicit counterexample tilings rather than by a
+    classification.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -68,12 +90,17 @@ fidelity:
     marked kite-and-dart P2 substitution.
 
 review:
-  status: "agent-reviewed"
+  status: "unchecked"
   reviewers: []
   notes: >-
-    The statement was fixed before the proof was written; the proof development
-    was checked by the Lean kernel and by the Comparator configuration in
-    comparator.json.
+    No separate editorial or mathematical review of this development has taken
+    place; the status is recorded as `unchecked` for that reason. What has been
+    checked is mechanical: the statement was fixed before the proof was written,
+    the whole development compiles under Lean v4.37.0-rc2 and under Lean 4.33.1,
+    `OMA.S_mo_407222.main` depends only on `propext`, `Classical.choice` and
+    `Quot.sound`, and the Comparator configuration in comparator.json verifies
+    the solution against the statement. Verification details are in
+    VERIFICATION.md.
 
 alignment:
   namespace: "OMA.S_mo_407222"

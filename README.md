@@ -18,10 +18,14 @@ For the square, triangular, hexagonal and Penrose kite-and-dart families:
 * the exact finite inclusion–exclusion identity for the mean cluster size in
   every finite patch;
 * the infinite fixed-tile mean;
-* convergence of the spatial limiting mean to the explicit edge-sum value;
-* the limiting mean is *not* determined by the limiting corner valence, for
-  either sampling convention — so the corner-universality question in the
-  MathOverflow post has a negative answer.
+* convergence of the spatial limiting mean, the limit being represented by the
+  liminf of the finite-window edge sums. No separate evaluation of that limit
+  for the named families is claimed.
+
+For plane tilings in general, the limiting mean is *not* determined by the
+limiting corner valence, under either sampling convention — a negative answer to
+the corner-universality question in the MathOverflow post. The counterexamples
+are explicit tilings, not a classification.
 
 ## Build status
 
