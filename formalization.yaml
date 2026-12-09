@@ -44,9 +44,14 @@ classification:
 
 status:
   scope: >-
-    All four named families (square, triangular, hexagonal, Penrose
-    kite-and-dart) for the finite, fixed-tile and spatial-convergence clauses,
-    and both sampling conventions (uniform cluster, uniform cell). The
+    The finite-patch inclusion-exclusion identity and the fixed-tile mean are
+    proved for every `PlaneTiling` instance under the hypotheses stated in the
+    Challenge module. The fixed-tile clause has no sampling parameter: it gives
+    the expected size of the cluster containing a specified tile under the
+    product colouring law. The two sampling conventions (uniform cluster,
+    uniform cell) appear in the finite-patch and spatial clauses. The
+    four-family restriction (square, triangular, hexagonal, Penrose
+    kite-and-dart) applies to the spatial convergence clause. The
     corner-universality question is answered negatively for plane tilings in
     general, by explicit counterexample tilings rather than by a
     classification.
@@ -84,12 +89,14 @@ review:
   notes: >-
     No separate editorial or mathematical review of this development has taken
     place; the status is recorded as `unchecked` for that reason. What has been
-    checked is mechanical: the statement was fixed before the proof was written,
-    the whole development compiles under Lean v4.37.0-rc2 and under Lean 4.33.1,
+    checked is mechanical. The statement was fixed before the proof was written.
+    The submitted commit was verified by Palomar under Lean v4.37.0-rc2. The
+    Lean 4.33.1 build recorded in VERIFICATION.md is a historical check of the
+    earlier 61-module layout, before the repository was split into three
+    modules; it is not a check of the submitted commit. Under both toolchains
     `OMA.S_mo_407222.main` depends only on `propext`, `Classical.choice` and
     `Quot.sound`, and the Comparator configuration in comparator.json verifies
-    the solution against the statement. Verification details are in
-    VERIFICATION.md.
+    the solution against the statement.
 
 alignment:
   namespace: "OMA.S_mo_407222"
