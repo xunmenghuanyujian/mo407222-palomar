@@ -36,9 +36,10 @@ are explicit tilings, not a classification.
   `#print axioms OMA.S_mo_407222.main` reports exactly
   `[propext, Classical.choice, Quot.sound]`.
 
-* **Lean 4.33.1 + Mathlib** (the toolchain the development was written
-  against): the whole development, `Challenge` and `Solution` also compile,
-  with the same axiom set.
+* **Lean 4.33.1 + Mathlib** — historical, not a check of this commit: during
+  development, before the repository was split into three modules, the
+  then-current 61-module layout compiled under Lean 4.33.1 with the same axiom
+  set. The committed three-module layout is checked on v4.37.0-rc2 above.
 
 `VERIFICATION.md` records the commands, dates and the measurements behind these
 statements.

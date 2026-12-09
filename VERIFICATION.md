@@ -10,7 +10,12 @@
 | Mathlib (CI, this repository) | `c2eaf807294d861704d89fbb9b72dba704741f0a` |
 | runner | GitHub Actions `ubuntu-latest`, 4 cores |
 
-## Full check on v4.33.1
+## Historical check on v4.33.1
+
+This check predates the split of the development into three modules: it covers
+the earlier 61-module layout under Lean 4.33.1, not the three-module layout in
+this repository. It is recorded for provenance; the check of the committed
+layout is the v4.37.0-rc2 build below.
 
 The 61 development modules were compiled in dependency order, followed by the
 statement module and the solution module. Result: exit code 0, no `sorry`, and
