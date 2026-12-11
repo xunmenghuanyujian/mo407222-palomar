@@ -38,6 +38,20 @@ sources:
       the question, not the novelty of the answer. The partial counts quoted in
       the post are used as context only; no statement from it is imported as a
       lemma.
+  - title: "The Leaf Function of Penrose P2 Graphs"
+    authors: ["Carole Porrier", "Alain Goupil", "Alexandre Blondin Massé"]
+    id: "10.46298/dmtcs.13662"
+    type: "journal article"
+    location: "Figure 3 (p. 5)"
+    relationship: "background"
+    note: >-
+      Figure 3 exhibits the vertex marking of a Penrose P2 tiling by kites and
+      darts that enforces the matching rule across tiles. The formal model of the
+      Penrose family in the convergence clause follows that device: one Boolean
+      marking of geometric vertices, alternating around each tile
+      (`IsPenroseP2` in the statement module). Nothing from the paper's own
+      results — the leaf function — is used or reproved here; the reference fixes
+      the marking convention only.
 classification:
   arxiv: ["math.CO", "math.PR"]
   msc2020: ["05B45", "60K35", "52C20"]
